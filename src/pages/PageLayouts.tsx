@@ -1,4 +1,4 @@
-import React, { useState, type ComponentType } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, type LucideIcon } from "lucide-react";
 import { SyncButton } from "../components/SyncButton";
@@ -37,6 +37,15 @@ export default function PageLayout({
   const [activeTab, setActiveTab] = useState<string | undefined>(
     defaultTabId || tabs[0]?.id
   );
+
+  // título da aba do navegador = nome do módulo; ao sair, volta para o nome do app
+  useEffect(() => {
+    const anterior = document.title;
+    document.title = title;
+    return () => {
+      document.title = anterior;
+    };
+  }, [title]);
 
   const active = tabs.find((t) => t.id === activeTab);
   const ActiveComponent = active?.component;
