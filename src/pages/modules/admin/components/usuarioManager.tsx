@@ -4,6 +4,7 @@ import { Plus, User, Settings2, Mail, Trash2 } from 'lucide-react'
 import { useToast } from '../../../../hooks/useToast'
 import { Modal } from '../../../../components/ui/Modal'
 import { ConfirmDialog } from '../../../../components/ui/ConfirmDialog'
+import { useAuth } from '../../../../contexts/AuthContext'
 import { listarUsuarios, criarUsuario, removerUsuario } from '../services/adminUsersService'
 import {
   listarRotas,
@@ -21,6 +22,7 @@ export default function UsuarioManager() {
   const [usuarios, setUsuarios] = useState<Usuario[]>([])
   const [loading, setLoading] = useState(true)
   const { toast } = useToast()
+  const { user } = useAuth()
 
   const carregar = async () => {
     setLoading(true)
@@ -84,13 +86,13 @@ export default function UsuarioManager() {
     try {
       setDeleting(true)
       await removerUsuario(toDelete.id)
-      toast({ title: 'Usuário removido' })
+      toast({ title: 'Usuário excluído' })
       setToDelete(null)
       await carregar()
     } catch (err) {
       toast({
         variant: 'destructive',
-        title: 'Erro ao remover',
+        title: 'Erro ao excluir',
         description: err instanceof Error ? err.message : undefined,
       })
     } finally {
@@ -211,22 +213,29 @@ export default function UsuarioManager() {
                 <div className="min-w-0 flex items-center gap-2">
                   <Mail className="w-4 h-4 text-slate-400 shrink-0" />
                   <span className="text-sm font-medium text-slate-900 truncate">{u.email}</span>
+                  {u.id === user?.id && (
+                    <span className="shrink-0 px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium">você</span>
+                  )}
                 </div>
-                <div className="flex gap-1 shrink-0 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="flex gap-1 shrink-0">
                   <button
                     onClick={() => abrirPermissoes(u)}
-                    className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500"
+                    className="p-2 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900"
                     title="Gerenciar permissões"
+                    aria-label={`Gerenciar permissões de ${u.email}`}
                   >
                     <Settings2 className="w-4 h-4" />
                   </button>
-                  <button
-                    onClick={() => setToDelete(u)}
-                    className="p-1.5 rounded-md hover:bg-red-50 text-slate-500 hover:text-red-600"
-                    title="Remover usuário"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  {u.id !== user?.id && (
+                    <button
+                      onClick={() => setToDelete(u)}
+                      className="p-2 rounded-lg hover:bg-red-50 text-slate-500 hover:text-red-600"
+                      title="Excluir usuário"
+                      aria-label={`Excluir ${u.email}`}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -354,13 +363,13 @@ export default function UsuarioManager() {
 
       <ConfirmDialog
         open={!!toDelete}
-        title="Remover usuário?"
+        title="Excluir usuário?"
         description={
           toDelete
-            ? `Tem certeza que deseja remover "${toDelete.email}"? Isso apaga o login dele permanentemente. Esta ação não pode ser desfeita.`
+            ? `"${toDelete.email}" perde o acesso ao sistema: o login, os cargos e as permissões são apagados permanentemente. As conferências, pesagens e cadastros que ele fez continuam no sistema, só sem o nome do autor. Esta ação não pode ser desfeita.`
             : ''
         }
-        confirmLabel="Remover"
+        confirmLabel="Excluir"
         loading={deleting}
         onCancel={() => setToDelete(null)}
         onConfirm={confirmarDelete}
