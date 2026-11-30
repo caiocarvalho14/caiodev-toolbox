@@ -12,7 +12,7 @@ export default function Layout() {
 
                 <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between gap-2">
                     <a href="/"><span className="inline-flex justify-center  items-center gap-2 font-medium tracking-widest uppercase text-slate-500 ">
-                        CaioDev - ToolBox
+                        ToolBox
                     </span></a>
                     <div className='flex items-center justify-end'>
                         {temCargo('administrador') ? <a
