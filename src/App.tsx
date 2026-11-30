@@ -23,12 +23,15 @@ import ConferenciaPage from './pages/modules/Conferencia.tsx';
 import CadastrosPage from './pages/modules/Cadastros.tsx';
 import AnalisesPage from './pages/modules/Analises.tsx';
 import { Toaster } from './components/Toaster'
+import { Rodape } from './components/Rodape'
 // ...
 <Toaster />
 
 function App() {
   return (
     <BrowserRouter>
+      {/* o conteúdo ocupa no mínimo a altura da tela: o rodapé fica sempre depois dela */}
+      <div className="min-h-screen">
       <Routes>
 
         <Route path='/login' element={<Login />} />
@@ -52,6 +55,8 @@ function App() {
 
         <Route path='/*' element={<NotFound />} />
       </Routes>
+      </div>
+      <Rodape />
     </BrowserRouter>
   )
 }

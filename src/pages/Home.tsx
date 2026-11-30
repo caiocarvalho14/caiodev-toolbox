@@ -24,12 +24,9 @@ export default function WorkHub() {
             <div className="max-w-5xl mx-auto px-6 py-16 sm:py-24">
                 <div className="mb-14">
 
-                    <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-slate-900 mb-4">
+                    <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-slate-900">
                         Centro de ferramentas
                     </h1>
-                    <p className="text-lg text-slate-600 max-w-2xl">
-                        Desenvolvido por Caio Carvalho.
-                    </p>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-5">
