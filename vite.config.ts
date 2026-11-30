@@ -21,8 +21,8 @@ export default defineConfig({
       },
 
       manifest: {
-        name: 'caioodev-toolbox',
-        short_name: 'toolbox',
+        name: 'ToolBox',
+        short_name: 'ToolBox',
         description: 'desenvolvido por caio carvalho',
         theme_color: '#ffffff',
         background_color: '#ffffff',
