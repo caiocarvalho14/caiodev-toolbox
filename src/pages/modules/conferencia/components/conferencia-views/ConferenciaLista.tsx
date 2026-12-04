@@ -88,7 +88,14 @@ export default function ConferenciasLista({ tipo = 'normal', onSelect }: Props) 
       ...empty,
       filial: filialFiltro || (filiais.length === 1 ? filiais[0].id : ''),
       // nova conferência já vem com o padrão filtrado (ou o único que existir)
-      padrao: padraoFiltro && padraoFiltro !== SEM_PADRAO ? padraoFiltro : modelos.length === 1 ? modelos[0].id : '',
+      // (a rápida nunca leva padrão: o campo nem aparece no formulário dela)
+      padrao: rapida
+        ? ''
+        : padraoFiltro && padraoFiltro !== SEM_PADRAO
+          ? padraoFiltro
+          : modelos.length === 1
+            ? modelos[0].id
+            : '',
     })
     setOpen(true)
   }
@@ -129,6 +136,7 @@ export default function ConferenciasLista({ tipo = 'normal', onSelect }: Props) 
         observacao: form.observacao,
         filial: form.filial,
         tipo: editing ? currentConferencia?.tipo ?? 'normal' : tipo,
+        // conferência rápida nunca fica vinculada a padrão
         padrao: rapida ? null : form.padrao || null,
         // edição mantém o criador original; criação grava o usuário logado
         criador_id: editing ? currentConferencia?.criador_id ?? null : user?.id ?? null,
@@ -136,7 +144,8 @@ export default function ConferenciasLista({ tipo = 'normal', onSelect }: Props) 
       })
 
       // só na criação (não na edição) traz os itens do padrão selecionado
-      if (!editing && form.padrao) {
+      // (a rápida não tem padrão: os itens são digitados na hora)
+      if (!editing && !rapida && form.padrao) {
         const itensDoModelo = modeloItens.filter((mi) => mi.modelo === form.padrao)
         for (const mi of itensDoModelo) {
           await registrosRepository.save({
@@ -153,7 +162,7 @@ export default function ConferenciasLista({ tipo = 'normal', onSelect }: Props) 
       toast({
         title: editing
           ? 'Conferência atualizada'
-          : form.padrao
+          : !rapida && form.padrao
             ? 'Conferência criada com os itens do padrão'
             : 'Conferência criada',
       })
